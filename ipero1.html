@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Português para Concursos - 10 Questões Resolvidas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff0e6 0%, #ffd4a3 50%, #ffb366 100%);
+            color: #5d4037;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            text-align: center;
+            max-width: 95%;
+            max-height: 95%;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 204, 153, 0.4);
+            box-shadow: 0 20px 40px rgba(255, 153, 102, 0.3);
+            animation: slideIn 0.8s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: #d84315;
+            text-shadow: 2px 2px 4px rgba(255, 153, 102, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #ff6f00;
+            text-shadow: 1px 1px 3px rgba(255, 183, 77, 0.5);
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #e65100;
+        }
+
+        .institute-header {
+            background: rgba(255, 204, 153, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #5d4037;
+            font-weight: 600;
+        }
+
+        .question-text {
+            text-align: left;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 20px 0;
+            background: rgba(255, 245, 230, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+        }
+
+        .alternatives {
+            text-align: left;
+            max-width: 100%;
+            margin: 20px auto;
+            font-size: 1.1em;
+        }
+
+        .alternative {
+            margin: 12px 0;
+            padding: 15px;
+            background: rgba(255, 245, 230, 0.6);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .alternative:hover {
+            background: rgba(255, 224, 178, 0.8);
+            transform: translateX(5px);
+        }
+
+        .correct {
+            background: rgba(200, 230, 201, 0.9) !important;
+            border-left: 5px solid #4caf50 !important;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            background: rgba(255, 205, 210, 0.7) !important;
+            border-left: 3px solid #f44336 !important;
+        }
+
+        .explanation {
+            text-align: left;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin: 20px 0;
+            background: rgba(255, 245, 230, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .highlight {
+            background: #ff9800;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .tip {
+            background: rgba(255, 224, 178, 0.8);
+            border: 1px solid #ff9800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 204, 153, 0.9);
+            border: none;
+            color: #5d4037;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 183, 77, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 102, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 204, 153, 0.9);
+            color: #5d4037;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            z-index: 1000;
+        }
+
+        .checkmark {
+            color: #4caf50;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .cross {
+            color: #f44336;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .text-passage {
+            background: rgba(255, 245, 230, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 1em;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            border-left: 4px solid #ff9800;
+        }
+
+        .question-index {
+            background: #ff9800;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-item {
+            background: rgba(255, 245, 230, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slide-counter">
+            <span id="slideNumber">1</span> / <span id="totalSlides">27</span>
+        </div>
+
+        <!-- Slide 1: Título -->
+        <div class="slide active">
+            <h1>📚 Português para Concursos</h1>
+            <div class="institute-header">
+                Instituto APLICATIVA - 2025<br>
+                Prefeitura de Iperó - SP<br>
+                Professor Titular de Ensino Fundamental I
+            </div>
+            <h2>10 Questões Resolvidas e Comentadas</h2>
+            <div style="margin-top: 30px;">
+                <p style="font-size: 1.2em; margin-bottom: 15px;">📖 Resolução Completa</p>
+                <p style="font-size: 1em; opacity: 0.8;">Interpretação de texto • Gramática • Sintaxe</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Texto Base -->
+        <div class="slide">
+            <h2>📖 Texto Base (Questões 1-3)</h2>
+            <div class="text-passage">
+                <h3>O FIM DO MUNDO - Cecília Meireles</h3>
+                <p>A primeira vez que ouvi falar no fim do mundo, o mundo para mim não tinha nenhum sentido, ainda; de modo que não me interessava nem o seu começo nem o seu fim. Lembro-me, porém, vagamente, de umas mulheres nervosas que choravam, meio desgrenhadas, e aludiam a um cometa que andava pelo céu, responsável pelo acontecimento que elas tanto temiam.</p>
+                
+                <p>Nada disso se entendia comigo: o mundo era delas, o cometa era para elas: nós, crianças, existíamos apenas para brincar com as flores da goiabeira e as cores do tapete.</p>
+                
+                <p>Mas, uma noite, levantaram-me da cama, enrolada num lençol, e, estremunhada, levaram-me à janela para me apresentarem à força ao temível cometa. Aquilo que até então não me interessava nada, que nem vencia a preguiça dos meus olhos pareceu-me, de repente, maravilhoso. Era um pavão branco, pousado no ar, por cima dos telhados? Era uma noiva, que caminhava pela noite, sozinha, ao encontro da sua festa? Gostei muito do cometa. Devia sempre haver um cometa no céu, como há lua, sol, estrelas. Por que as pessoas andavam tão apavoradas? A mim não me causava medo nenhum.</p>
+                
+                <p><strong>Continue navegando para ver o texto completo e as questões...</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Questão 1 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 1</div>
+            <h2>📝 Interpretação de Texto</h2>
+            <div class="question-text">
+                <strong>De acordo com o texto, é correto afirmar que:</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) O que antes para a narradora, quando criança, não era relevante, como o fim do mundo, tornou-se uma preocupação genuína quando ela viu o cometa pela primeira vez.</div>
+                <div class="alternative correct">B) O tema do fim do mundo torna-se, na crônica, um pretexto para abordar outro assunto, o tema verdadeiro do texto, que é o do sentido da vida.</div>
+                <div class="alternative incorrect">C) O trecho "... talvez eu tenha ficado um pouco triste – mas que importância tem a tristeza das crianças?" demonstra o amadurecimento da narradora ao avaliar a insignificância de seus pensamentos infantis.</div>
+                <div class="alternative incorrect">D) É possível identificar o tom de pesar e lamento em "Se o fim do mundo for mesmo em fevereiro, convém pensarmos desde já se utilizamos este dom de viver da maneira mais digna".</div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Análise Questão 1 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 1</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: B</h3>
+                <p><strong>Por que a alternativa B está correta:</strong></p>
+                <p>O texto de Cecília Meireles usa o <span class="highlight">"fim do mundo"</span> como ponto de partida para uma reflexão mais profunda sobre o <span class="highlight">sentido da existência</span>. A autora questiona os valores, as escolhas humanas e o propósito da vida.</p>
+                
+                <p><strong>Por que as outras estão incorretas:</strong></p>
+                <p><strong>A)</strong> A narradora não desenvolveu preocupação genuína - ela mantém uma visão poética e questionadora.</p>
+                <p><strong>C)</strong> O trecho mostra ironia, não amadurecimento sobre insignificância.</p>
+                <p><strong>D)</strong> O tom é reflexivo e filosófico, não de pesar ou lamento.</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Em questões de interpretação, identifique o tema central do texto, não apenas os assuntos mencionados superficialmente.
+            </div>
+        </div>
+
+        <!-- Slide 5: Questão 2 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 2</div>
+            <h2>📚 Vocabulário/Semântica</h2>
+            <div class="question-text">
+                <strong>Assinale a alternativa em que a palavra possua significado semelhante a "benignidade", retirado do texto.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) Impolidez.</div>
+                <div class="alternative incorrect">B) Disciplina.</div>
+                <div class="alternative incorrect">C) Ironia.</div>
+                <div class="alternative correct">D) Complacência.</div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Análise Questão 2 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 2</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: D</h3>
+                <p><strong>Significado de "benignidade":</strong></p>
+                <p><span class="highlight">Benignidade</span> = bondade, gentileza, clemência, tratamento suave e compassivo</p>
+                
+                <p><strong>Análise das alternativas:</strong></p>
+                <p><strong>A) Impolidez</strong> = falta de educação (OPOSTO)</p>
+                <p><strong>B) Disciplina</strong> = ordem, regra (sem relação)</p>
+                <p><strong>C) Ironia</strong> = sarcasmo (sem relação)</p>
+                <p><strong>D) Complacência</strong> = ✅ condescendência, tolerância, bondade</p>
+                
+                <p><strong>Contexto no texto:</strong> "...pedindo a Deus - dono de todos os mundos - que trate com <span class="highlight">benignidade</span> as criaturas..."</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Para questões de sinônimos, analise o contexto da palavra no texto para confirmar o significado.
+            </div>
+        </div>
+
+        <!-- Slide 7: Questão 3 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 3</div>
+            <h2>📝 Pontuação</h2>
+            <div class="question-text">
+                <strong>As frases das alternativas abaixo foram retiradas do texto e alteradas. Assinale aquela que, mesmo com a alteração, possui a pontuação correta.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) Nós, crianças, existíamos apenas para brincar. Mas, levantaram-me da cama e levaram-me à janela para me apresentarem à força ao temível cometa.</div>
+                <div class="alternative correct">B) Os planetas, enquanto isso, assumem os lugares que lhes competem, na ordem do universo, neste universo de enigmas a que estamos ligados.</div>
+                <div class="alternative incorrect">C) Devia sempre haver um cometa no céu, como há lua, sol, e estrelas.</div>
+                <div class="alternative incorrect">D) O mundo, vai acabar. Certamente, saberemos qual era o seu verdadeiro sentido.</div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Análise Questão 3 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 3</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: B</h3>
+                <p><strong>Análise da pontuação:</strong></p>
+                
+                <p><strong>A)</strong> ❌ "Mas, levantaram-me" - vírgula desnecessária após "mas"</p>
+                <p><strong>B)</strong> ✅ Pontuação perfeita - vírgulas separando expressões explicativas</p>
+                <p><strong>C)</strong> ❌ "lua, sol, e estrelas" - vírgula antes do "e" é desnecessária</p>
+                <p><strong>D)</strong> ❌ "O mundo, vai acabar" - vírgula separa indevidamente sujeito do predicado</p>
+                
+                <p><strong>Regra aplicada na alternativa B:</strong></p>
+                <p>• "enquanto isso" = expressão adverbial entre vírgulas</p>
+                <p>• "na ordem do universo" = complemento explicativo</p>
+                <p>• "neste universo de enigmas" = aposto explicativo</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Nunca separe sujeito do predicado com vírgula, exceto quando houver elementos intercalados.
+            </div>
+        </div>
+
+        <!-- Slide 9: Questão 4 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 4</div>
+            <h2>📝 Regência Verbal</h2>
+            <div class="question-text">
+                <strong>Assinale a alternativa em que a regência verbal está correta.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) Meu irmão namorou com uma celebridade.</div>
+                <div class="alternative incorrect">B) Prefiro o campo do que a cidade.</div>
+                <div class="alternative incorrect">C) O gerente comunicou da sua ausência.</div>
+                <div class="alternative correct">D) Ultrapassar a velocidade permitida implica multa e pontos na carteira.</div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Análise Questão 4 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 4</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: D</h3>
+                <p><strong>Análise da regência:</strong></p>
+                
+                <p><strong>A)</strong> ❌ "namorou com" → Correto: <span class="highlight">"namorou uma celebridade"</span> (VTD)</p>
+                <p><strong>B)</strong> ❌ "prefiro...do que" → Correto: <span class="highlight">"prefiro o campo À cidade"</span></p>
+                <p><strong>C)</strong> ❌ "comunicou da" → Correto: <span class="highlight">"comunicou sua ausência"</span></p>
+                <p><strong>D)</strong> ✅ "implica multa" - verbo transitivo direto, regência perfeita</p>
+                
+                <p><strong>Regras importantes:</strong></p>
+                <p>• <strong>Namorar</strong> = transitivo direto (namorar alguém)</p>
+                <p>• <strong>Preferir</strong> = prefiro A a B (não "do que")</p>
+                <p>• <strong>Comunicar</strong> = VTD (comunicar algo) ou VTDI (comunicar algo a alguém)</p>
+                <p>• <strong>Implicar</strong> = no sentido de "acarretar" é VTD</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Memorize as regências dos verbos mais cobrados: preferir, namorar, comunicar, implicar, assistir.
+            </div>
+        </div>
+
+        <!-- Slide 11: Questão 5 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 5</div>
+            <h2>📝 Conjunções</h2>
+            <div class="question-text">
+                <strong>Assinale a alternativa cuja conjunção destacada exprime sentido de finalidade.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) Não foi para a escola <strong>porque</strong> estava chovendo muito.</div>
+                <div class="alternative correct">B) Ela foi ao médico <strong>para que</strong> realizasse exames de rotina.</div>
+                <div class="alternative incorrect">C) <strong>Como</strong> ninguém apareceu, resolveu ir à festa sozinha.</div>
+                <div class="alternative incorrect">D) Não estudou muito, <strong>logo</strong> foi mal na prova.</div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Análise Questão 5 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 5</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: B</h3>
+                <p><strong>Classificação das conjunções:</strong></p>
+                
+                <p><strong>A) "porque"</strong> = conjunção causal (expressa causa)</p>
+                <p><strong>B) "para que"</strong> = ✅ conjunção final (expressa <span class="highlight">finalidade</span>)</p>
+                <p><strong>C) "como"</strong> = conjunção causal (expressa causa)</p>
+                <p><strong>D) "logo"</strong> = conjunção conclusiva (expressa conclusão)</p>
+                
+                <p><strong>Conjunções finais principais:</strong></p>
+                <p>• para que, a fim de que, com o intuito de que</p>
+                <p>• que (= para que): "Falei baixo que ninguém ouvisse"</p>
+                
+                <p><strong>Teste prático:</strong></p>
+                <p>"Ela foi ao médico <span class="highlight">com o objetivo de</span> realizar exames" ✅</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Conjunções finais sempre expressam objetivo, propósito ou intenção. Substitua por "com o objetivo de" para confirmar.
+            </div>
+        </div>
+
+        <!-- Slide 13: Questão 6 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 6</div>
+            <h2>📝 Crase</h2>
+            <div class="question-text">
+                <strong>Assinale a alternativa cujo emprego da crase está INCORRETO.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative correct">A) Fiquei à par do que acontece aqui.</div>
+                <div class="alternative incorrect">B) Faltei à aula porque estava doente.</div>
+                <div class="alternative incorrect">C) Entregue àqueles senhores meus cumprimentos.</div>
+                <div class="alternative incorrect">D) Fazer um desenho às pressas não é legal.</div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Análise Questão 6 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 6</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: A</h3>
+                <p><strong>Análise da crase:</strong></p>
+                
+                <p><strong>A)</strong> ❌ "à par" → Correto: <span class="highlight">"a par"</span> ou "ao par"</p>
+                <p>• "Par" é substantivo masculino, não aceita artigo feminino</p>
+                
+                <p><strong>B)</strong> ✅ "à aula" = preposição "a" + artigo "a"</p>
+                <p><strong>C)</strong> ✅ "àqueles" = preposição "a" + "aqueles"</p>
+                <p><strong>D)</strong> ✅ "às pressas" = locução adverbial feminina</p>
+                
+                <p><strong>Regra fundamental:</strong></p>
+                <p>A expressão <span class="highlight">"a par"</span> (= ciente, informado) nunca leva crase!</p>
+                <p>Compare: "à parte" (= separadamente) sempre leva crase.</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Memorize: "A PAR" (masculino) sem crase × "À PARTE" (feminino) com crase.
+            </div>
+        </div>
+
+        <!-- Slide 15: Questão 7 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 7</div>
+            <h2>📝 Morfologia</h2>
+            <div class="question-text">
+                <strong>Leia a frase abaixo:</strong><br>
+                "Foi <strong>este</strong> aluno que tirou nota dez."<br><br>
+                <strong>Assinale a alternativa cuja palavra destacada possui a mesma classificação morfológica da palavra em destaque acima.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative incorrect">A) Foram <strong>muitas</strong> pessoas para a festa.</div>
+                <div class="alternative incorrect">B) Estava em casa quando <strong>a</strong> confusão aconteceu.</div>
+                <div class="alternative incorrect">C) <strong>Meu</strong> marido nunca me trairia.</div>
+                <div class="alternative correct">D) Ela <strong>nos</strong> seguiu até aqui.</div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Análise Questão 7 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 7</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: D</h3>
+                <p><strong>Classificação da palavra "este":</strong></p>
+                <p><span class="highlight">"Este"</span> = pronome demonstrativo</p>
+                
+                <p><strong>Análise das alternativas:</strong></p>
+                <p><strong>A) "muitas"</strong> = numeral indefinido/adjetivo</p>
+                <p><strong>B) "a"</strong> = artigo definido</p>
+                <p><strong>C) "meu"</strong> = pronome possessivo</p>
+                <p><strong>D) "nos"</strong> = ✅ <span class="highlight">pronome</span> pessoal oblíquo</p>
+                
+                <p><strong>Por que D está correta:</strong></p>
+                <p>Ambas as palavras pertencem à classe dos <span class="highlight">PRONOMES</span>:</p>
+                <p>• "este" = pronome demonstrativo</p>
+                <p>• "nos" = pronome pessoal oblíquo</p>
+            </div>
+            <div class="tip">
+                <strong>💡 Dica:</strong> Em questões de classificação morfológica, identifique primeiro a classe gramatical da palavra modelo, depois busque outra da mesma classe.
+            </div>
+        </div>
+
+        <!-- Slide 17: Questão 8 -->
+        <div class="slide">
+            <div class="question-index">QUESTÃO 8</div>
+            <h2>📝 Concordância Nominal</h2>
+            <div class="question-text">
+                <strong>Assinale a alternativa correta sobre a concordância nominal.</strong>
+            </div>
+            <div class="alternatives">
+                <div class="alternative correct">A) Maçã é bom para desintoxicar o corpo.</div>
+                <div class="alternative incorrect">B) Foi incluso sua solicitação de visita.</div>
+                <div class="alternative incorrect">C) É proibido a permanência de pessoas estranhas no local.</div>
+                <div class="alternative incorrect">D) Foram bastante pessoas ao local da festa.</div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Análise Questão 8 -->
+        <div class="slide">
+            <h2>🔍 Análise da Questão 8</h2>
+            <div class="explanation">
+                <h3>✅ Resposta Correta: A</h3>
+                <p><strong>Análise da concordância:</strong></p>
